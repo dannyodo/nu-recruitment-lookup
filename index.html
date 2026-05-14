@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NU Recruitment Eligibility Lookup – Sep/Oct 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --nu-purple: #1e1248;
+    --nu-purple-mid: #3b2a7e;
+    --nu-accent: #7c5cbf;
+    --nu-light: #f4f1fb;
+    --red-bg: #fef2f2; --red-border: #fca5a5; --red-text: #991b1b;
+    --amber-bg: #fffbeb; --amber-border: #fcd34d; --amber-text: #92400e;
+    --green-bg: #f0fdf4; --green-border: #86efac; --green-text: #14532d;
+    --blue-bg: #eff6ff; --blue-border: #93c5fd; --blue-text: #1e3a8a;
+    --gray-50: #f9fafb; --gray-100: #f3f4f6; --gray-200: #e5e7eb;
+    --gray-300: #d1d5db; --gray-400: #9ca3af; --gray-500: #6b7280;
+    --gray-700: #374151; --gray-900: #111827;
+    --radius: 10px; --radius-sm: 6px;
+    --shadow: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.05);
+    --shadow-md: 0 4px 6px rgba(0,0,0,.07), 0 2px 4px rgba(0,0,0,.05);
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #fff;
+    color: var(--gray-900);
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  .header {
+    background: var(--nu-purple);
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .header-logo {
+    background: white;
+    color: var(--nu-purple);
+    font-family: 'DM Mono', monospace;
+    font-weight: 500;
+    font-size: 13px;
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    letter-spacing: .04em;
+    flex-shrink: 0;
+  }
+  .header-title { color: #fff; font-size: 15px; font-weight: 500; }
+  .header-sub { color: rgba(255,255,255,.55); font-size: 12px; margin-top: 1px; }
+  .header-badge {
+    margin-left: auto;
+    background: rgba(255,255,255,.12);
+    color: rgba(255,255,255,.8);
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    flex-shrink: 0;
+  }
+
+  /* ── Search screen ── */
+  #search-screen { padding: 40px 28px 28px; }
+  .search-eyebrow {
+    font-size: 11px; font-weight: 600; letter-spacing: .08em;
+    color: var(--nu-accent); text-transform: uppercase; margin-bottom: 8px;
+  }
+  .search-heading { font-size: 22px; font-weight: 600; color: var(--gray-900); margin-bottom: 6px; }
+  .search-sub { font-size: 13px; color: var(--gray-500); margin-bottom: 28px; line-height: 1.5; }
+
+  .search-wrap { position: relative; max-width: 520px; }
+  .search-icon {
+    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    width: 18px; height: 18px; color: var(--gray-400); pointer-events: none;
+  }
+  #search-input {
+    width: 100%; padding: 13px 16px 13px 44px;
+    font-family: 'DM Sans', sans-serif; font-size: 15px;
+    border: 1.5px solid var(--gray-200); border-radius: var(--radius);
+    background: #fff; color: var(--gray-900); outline: none;
+    transition: border-color .15s, box-shadow .15s;
+    box-shadow: var(--shadow);
+  }
+  #search-input:focus { border-color: var(--nu-accent); box-shadow: 0 0 0 3px rgba(124,92,191,.12); }
+  #search-input::placeholder { color: var(--gray-400); }
+
+  #suggestions {
+    position: absolute; top: calc(100% + 4px); left: 0; right: 0;
+    background: #fff; border: 1px solid var(--gray-200);
+    border-radius: var(--radius); box-shadow: var(--shadow-md);
+    z-index: 100; overflow: hidden; display: none;
+  }
+  .sug-item {
+    padding: 10px 16px; cursor: pointer; font-size: 14px;
+    color: var(--gray-700); border-bottom: 1px solid var(--gray-100);
+    display: flex; align-items: center; gap: 10px;
+    transition: background .1s;
+  }
+  .sug-item:last-child { border-bottom: none; }
+  .sug-item:hover { background: var(--nu-light); }
+  .sug-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .sug-name { flex: 1; }
+  .sug-status { font-size: 11px; color: var(--gray-400); }
+
+  /* ── Quick-pick chips ── */
+  .quick-label { font-size: 12px; color: var(--gray-400); margin: 20px 0 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; max-width: 520px; }
+  .chip {
+    padding: 5px 12px; border-radius: 20px; font-size: 12px; cursor: pointer;
+    border: 1px solid var(--gray-200); color: var(--gray-600);
+    background: var(--gray-50); transition: all .12s; user-select: none;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .chip:hover { border-color: var(--nu-accent); color: var(--nu-accent); background: var(--nu-light); }
+
+  /* ── Results screen ── */
+  #results-screen { display: none; padding: 0 28px 40px; }
+
+  .back-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 14px; margin: 20px 0 24px;
+    font-family: 'DM Sans', sans-serif; font-size: 13px;
+    border: 1px solid var(--gray-200); border-radius: var(--radius-sm);
+    background: #fff; color: var(--gray-500); cursor: pointer;
+    transition: all .12s;
+  }
+  .back-btn:hover { border-color: var(--nu-accent); color: var(--nu-accent); background: var(--nu-light); }
+  .back-btn svg { width: 14px; height: 14px; }
+
+  .country-header { margin-bottom: 20px; }
+  .country-name { font-size: 26px; font-weight: 600; color: var(--gray-900); margin-bottom: 6px; }
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 500;
+    border: 1px solid;
+  }
+  .status-dot { width: 7px; height: 7px; border-radius: 50%; }
+
+  /* ── Metric strip ── */
+  .metrics { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+  .metric {
+    background: var(--gray-50); border: 1px solid var(--gray-200);
+    border-radius: var(--radius); padding: 12px 16px; min-width: 130px; flex: 1;
+  }
+  .metric-label { font-size: 11px; color: var(--gray-400); font-weight: 500; letter-spacing:.03em; margin-bottom: 4px; text-transform: uppercase; }
+  .metric-val { font-size: 16px; font-weight: 600; color: var(--gray-900); }
+  .metric-val.good { color: #14532d; }
+  .metric-val.bad { color: #991b1b; }
+
+  /* ── Cards ── */
+  .card {
+    background: #fff; border: 1px solid var(--gray-200);
+    border-radius: var(--radius); padding: 18px 20px; margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .card-title {
+    font-size: 11px; font-weight: 600; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--gray-400); margin-bottom: 12px;
+    padding-bottom: 10px; border-bottom: 1px solid var(--gray-100);
+  }
+
+  /* ── Notes list ── */
+  .note-item {
+    display: flex; gap: 10px; padding: 7px 0;
+    border-bottom: 1px solid var(--gray-100); font-size: 13px; color: var(--gray-700);
+    line-height: 1.5;
+  }
+  .note-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .note-bullet { width: 6px; height: 6px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+
+  /* ── Blocked state ── */
+  .blocked-box {
+    text-align: center; padding: 40px 20px;
+    background: var(--red-bg); border: 1px solid var(--red-border);
+    border-radius: var(--radius); margin-bottom: 14px;
+  }
+  .blocked-icon { font-size: 36px; margin-bottom: 10px; }
+  .blocked-title { font-size: 15px; font-weight: 600; color: var(--red-text); margin-bottom: 6px; }
+  .blocked-sub { font-size: 13px; color: #b91c1c; line-height: 1.5; }
+
+  /* ── Level groups ── */
+  .level-group { margin-bottom: 18px; }
+  .level-label {
+    font-size: 10px; font-weight: 600; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--nu-accent);
+    margin-bottom: 8px; padding: 4px 0;
+  }
+  .prog-row {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 9px 0; border-bottom: 1px solid var(--gray-100);
+  }
+  .prog-row:last-child { border-bottom: none; }
+  .prog-info { flex: 1; min-width: 0; }
+  .prog-title { font-size: 13px; color: var(--gray-800); margin-bottom: 4px; line-height: 1.4; }
+  .prog-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .prog-loc { font-size: 11px; color: var(--gray-400); }
+  .term-pill {
+    font-size: 10px; font-weight: 500; padding: 2px 7px;
+    border-radius: 10px; border: 1px solid;
+  }
+  .term-autumn { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
+  .term-spring { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
+  .term-summer { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+  .special-pill {
+    font-size: 10px; font-weight: 500; padding: 2px 7px;
+    border-radius: 10px; background: #fef9c3; border: 1px solid #fde047; color: #713f12;
+  }
+  .prog-fee { text-align: right; flex-shrink: 0; }
+  .prog-fee-val { font-size: 13px; font-weight: 600; color: var(--gray-800); }
+  .prog-fee-label { font-size: 10px; color: var(--gray-400); }
+
+  .no-results {
+    text-align: center; padding: 32px; color: var(--gray-400); font-size: 13px;
+    border: 1px dashed var(--gray-200); border-radius: var(--radius);
+  }
+
+  /* ── Filter bar ── */
+  .filter-bar {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;
+  }
+  .filter-label { font-size: 12px; color: var(--gray-400); }
+  .filter-btn {
+    padding: 4px 12px; border-radius: 20px; font-size: 12px; cursor: pointer;
+    border: 1px solid var(--gray-200); color: var(--gray-500);
+    background: #fff; font-family: 'DM Sans', sans-serif; transition: all .1s;
+  }
+  .filter-btn.active {
+    background: var(--nu-purple); border-color: var(--nu-purple); color: #fff;
+  }
+  .filter-btn:hover:not(.active) { border-color: var(--nu-accent); color: var(--nu-accent); }
+
+  .prog-count { font-size: 12px; color: var(--gray-400); margin-left: auto; }
+
+  /* ── Footer ── */
+  .footer {
+    padding: 14px 28px; border-top: 1px solid var(--gray-100);
+    font-size: 11px; color: var(--gray-400);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+
+  @media (max-width: 520px) {
+    .header { padding: 14px 16px; }
+    #search-screen { padding: 24px 16px 16px; }
+    #results-screen { padding: 0 16px 32px; }
+    .footer { padding: 12px 16px; }
+    .metrics { flex-direction: column; }
+    .header-badge { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-logo">NU</div>
+  <div>
+    <div class="header-title">Recruitment eligibility lookup</div>
+    <div class="header-sub">September &amp; October 2026 intake</div>
+  </div>
+  <div class="header-badge">v1.3 · 13/05/2026</div>
+</div>
+
+<!-- Search screen -->
+<div id="search-screen">
+  <div class="search-eyebrow">Market checker</div>
+  <div class="search-heading">Which country are you recruiting from?</div>
+  <div class="search-sub">Type a country name to see recruitment recommendations, any restrictions or caps, PCI requirements, and the full list of eligible programmes.</div>
+
+  <div class="search-wrap">
+    <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+      <circle cx="8.5" cy="8.5" r="5.5"/><path d="M15 15l-3-3" stroke-linecap="round"/>
+    </svg>
+    <input id="search-input" type="text" placeholder="e.g. Nigeria, India, China…" autocomplete="off" spellcheck="false" />
+    <div id="suggestions"></div>
+  </div>
+
+  <div class="quick-label">Quick select</div>
+  <div class="chips" id="quick-chips"></div>
+</div>
+
+<!-- Results screen -->
+<div id="results-screen">
+  <button class="back-btn" id="back-btn">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path d="M10 3L5 8l5 5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    Search another country
+  </button>
+  <div id="results-content"></div>
+</div>
+
+<div class="footer">
+  <span>Based on NU / QAHE Recruitment Recommendations v1.3 agreed 13/05/2026</span>
+  <span>For internal use only</span>
+</div>
+
+<script>
+const COUNTRIES = {
+  "Bangladesh": {
+    status:"paused", label:"Paused – out of country",
+    color:"#991b1b", bg:"#fef2f2", border:"#fca5a5", dot:"#ef4444",
+    outUK:false, pausedOK:false, pausedUGOK:false, pausedPathwayOK:false,
+    cap:null, deposit:null, pci:false, pciScore:null, pathway:false,
+    notes:[
+      "All out-of-country recruitment is paused for September 2026.",
+      "Applies to NU London, Birmingham and Pathway Newcastle.",
+      "In-country applicants have no restrictions — any programme is available.",
+      "No caps imposed on in-country applicants."
+    ]
+  },
+  "Pakistan": {
+    status:"paused", label:"Paused – out of country",
+    color:"#991b1b", bg:"#fef2f2", border:"#fca5a5", dot:"#ef4444",
+    outUK:false, pausedOK:false, pausedUGOK:false, pausedPathwayOK:false,
+    cap:null, deposit:null, pci:false, pciScore:null, pathway:false,
+    notes:[
+      "All out-of-country recruitment is paused for September 2026.",
+      "Applies to NU London, Birmingham and Pathway Newcastle.",
+      "In-country applicants have no restrictions — any programme is available.",
+      "No transfers between programmes where original application was for a paused programme."
+    ]
+  },
+  "Syria": {
+    status:"blocked", label:"No recruitment",
+    color:"#991b1b", bg:"#fef2f2", border:"#fca5a5", dot:"#ef4444",
+    outUK:false, pausedOK:false, cap:null, deposit:null, pci:false, pciScore:null, pathway:false,
+    notes:["No recruitment for out-of-country applicants for September 2026.","Applies to NU London, Birmingham and Pathway."]
+  },
+  "Iraq": {
+    status:"blocked", label:"No recruitment",
+    color:"#991b1b", bg:"#fef2f2", border:"#fca5a5", dot:"#ef4444",
+    outUK:false, pausedOK:false, cap:null, deposit:null, pci:false, pciScore:null, pathway:false,
+    notes:["No recruitment for out-of-country applicants for September 2026.","Applies to NU London, Birmingham and Pathway."]
+  },
+  "Yemen": {
+    status:"blocked", label:"No recruitment",
+    color:"#991b1b", bg:"#fef2f2", border:"#fca5a5", dot:"#ef4444",
+    outUK:false, pausedOK:false, cap:null, deposit:null, pci:false, pciScore:null, pathway:false,
+    notes:["No recruitment for out-of-country applicants for September 2026.","Applies to NU London, Birmingham and Pathway."]
+  },
+  "Afghanistan": {
+    status:"blocked", label:"Visa Brake – no recruitment",
+    color:"#991b1b", bg:"#fef2f2", border:"#fca5a5", dot:"#ef4444",
+    outUK:false, pausedOK:false, cap:null, deposit:null, pci:false, pciScore:null, pathway:false,
+    notes:["Visa Brake country.","No recruitment for out-of-country applicants.","Applies to NU London, Birmingham and Pathway."]
+  },
+  "Myanmar": {
+    status:"blocked", label:"Visa Brake – no recruitment",
+    color:"#991b1b", bg:"#fef2f2", border:"#fca5a5", dot:"#ef4444",
+    outUK:false, pausedOK:false, cap:null, deposit:null, pci:false, pciScore:null, pathway:false,
+    notes:["Visa Brake country.","No recruitment for out-of-country applicants.","Applies to NU London, Birmingham and Pathway."]
+  },
+  "Sudan": {
+    status:"blocked", label:"Visa Brake – no recruitment",
+    color:"#991b1b", bg:"#fef2f2", border:"#fca5a5", dot:"#ef4444",
+    outUK:false, pausedOK:false, cap:null, deposit:null, pci:false, pciScore:null, pathway:false,
+    notes:["Visa Brake country.","No recruitment for out-of-country applicants.","Applies to NU London, Birmingham and Pathway."]
+  },
+  "Cameroon": {
+    status:"blocked", label:"Visa Brake – no recruitment",
+    color:"#991b1b", bg:"#fef2f2", border:"#fca5a5", dot:"#ef4444",
+    outUK:false, pausedOK:false, cap:null, deposit:null, pci:false, pciScore:null, pathway:false,
+    notes:["Visa Brake country.","No recruitment for out-of-country applicants.","Applies to NU London, Birmingham and Pathway."]
+  },
+  "Nigeria": {
+    status:"high", label:"High risk – capped",
+    color:"#92400e", bg:"#fffbeb", border:"#fcd34d", dot:"#f59e0b",
+    outUK:true, pausedOK:false, pausedUGOK:false, pausedPathwayOK:false,
+    cap:"200 CAS", deposit:5500, pci:true, pciScore:"7.0 (London/Birm) · 6.2 (Pathway)",
+    pathway:true,
+    notes:[
+      "Cap of 200 CAS for the September intake.",
+      "No out-of-country applicants for paused programmes.",
+      "Deposit of £5,500 required for all September applicants.",
+      "PCI via QAHE Enroly required — score 7.0 for London/Birmingham, 6.2 for Pathway.",
+      "Enhanced scrutiny: CV, personal statement, academic docs, English language verification.",
+      "QAHE Enroly identity check (PCI recording vs passport) — includes Pathway.",
+      "No transfers from paused to non-paused programmes.",
+      "Restrictions to be reviewed once 90% of May 2026 visa decisions are received."
+    ]
+  },
+  "India": {
+    status:"high", label:"High risk",
+    color:"#92400e", bg:"#fffbeb", border:"#fcd34d", dot:"#f59e0b",
+    outUK:true, pausedOK:false, pausedUGOK:true, pausedPathwayOK:false,
+    cap:null, deposit:null, pci:true, pciScore:"6.5 (London/Birm + Pathway)",
+    pathway:true,
+    notes:[
+      "No out-of-country applicants for MSc paused programmes.",
+      "UG paused programmes ARE permitted for India.",
+      "PCI via QAHE Enroly — score 6.5, includes Pathway.",
+      "Digilocker to be used for academic document verification.",
+      "Enhanced scrutiny on application information and English language qualifications.",
+      "No transfers from paused programmes.",
+      "Joint information session to be provided on India academic qualification verification."
+    ]
+  },
+  "Sri Lanka": {
+    status:"high", label:"High risk – capped",
+    color:"#92400e", bg:"#fffbeb", border:"#fcd34d", dot:"#f59e0b",
+    outUK:true, pausedOK:false, pausedUGOK:false, pausedPathwayOK:false,
+    cap:"15 (London only)", deposit:null, pci:true, pciScore:"6.5 (London/Birm)",
+    pathway:false,
+    notes:[
+      "Cap of 15 applicants at Northumbria London (includes International Year One at London).",
+      "No paused programmes for out-of-country applicants.",
+      "No recruitment to Pathway Newcastle for Sri Lanka applicants.",
+      "PCI via QAHE Enroly for London and Birmingham only — score 6.5.",
+      "NU to review suite of applicable English language qualifications.",
+      "Enhanced scrutiny on application information, academic and English language documentation."
+    ]
+  },
+  "Sierra Leone": {
+    status:"high", label:"High risk",
+    color:"#92400e", bg:"#fffbeb", border:"#fcd34d", dot:"#f59e0b",
+    outUK:true, pausedOK:false, pausedUGOK:false, pausedPathwayOK:true,
+    cap:null, deposit:null, pci:true, pciScore:"6.5",
+    pathway:true,
+    notes:[
+      "No paused programmes at London or Birmingham.",
+      "CAN recruit to paused programmes at Pathway Newcastle.",
+      "QAHE Enroly PCI required — score 6.5.",
+      "Enhanced scrutiny on all documentation."
+    ]
+  },
+  "Ghana": {
+    status:"high", label:"High risk",
+    color:"#92400e", bg:"#fffbeb", border:"#fcd34d", dot:"#f59e0b",
+    outUK:true, pausedOK:false, pausedUGOK:false, pausedPathwayOK:false,
+    cap:null, deposit:null, pci:true, pciScore:"6.5", pathway:true,
+    notes:["No paused programmes at London or Birmingham.","Eligible for CAS at Pathway Newcastle (non-paused programmes only).","QAHE Enroly PCI required — score 6.5.","Enhanced scrutiny on all documentation."]
+  },
+  "Kenya": {
+    status:"high", label:"High risk",
+    color:"#92400e", bg:"#fffbeb", border:"#fcd34d", dot:"#f59e0b",
+    outUK:true, pausedOK:false, cap:null, deposit:null, pci:true, pciScore:"6.5", pathway:true,
+    notes:["No paused programmes at London or Birmingham.","Eligible for Pathway Newcastle (non-paused).","QAHE Enroly PCI required — score 6.5.","Enhanced scrutiny on all documentation."]
+  },
+  "Uganda": {
+    status:"high", label:"High risk",
+    color:"#92400e", bg:"#fffbeb", border:"#fcd34d", dot:"#f59e0b",
+    outUK:true, pausedOK:false, cap:null, deposit:null, pci:true, pciScore:"6.5", pathway:true,
+    notes:["No paused programmes at London or Birmingham.","Eligible for Pathway Newcastle (non-paused).","QAHE Enroly PCI required — score 6.5.","Enhanced scrutiny on all documentation."]
+  },
+  "South Africa": {
+    status:"high", label:"High risk",
+    color:"#92400e", bg:"#fffbeb", border:"#fcd34d", dot:"#f59e0b",
+    outUK:true, pausedOK:false, cap:null, deposit:null, pci:true, pciScore:"6.5", pathway:true,
+    notes:["No paused programmes at London or Birmingham.","Eligible for Pathway Newcastle (non-paused).","QAHE Enroly PCI required — score 6.5.","Enhanced scrutiny on all documentation."]
+  },
+  "Ethiopia": {
+    status:"high", label:"High risk",
+    color:"#92400e", bg:"#fffbeb", border:"#fcd34d", dot:"#f59e0b",
+    outUK:true, pausedOK:false, cap:null, deposit:null, pci:true, pciScore:"6.5", pathway:true,
+    notes:["No paused programmes at London or Birmingham.","Eligible for Pathway Newcastle (non-paused).","QAHE Enroly PCI required — score 6.5."]
+  },
+  "Gambia": {
+    status:"high", label:"High risk",
+    color:"#92400e", bg:"#fffbeb", border:"#fcd34d", dot:"#f59e0b",
+    outUK:true, pausedOK:false, cap:null, deposit:null, pci:true, pciScore:"6.5", pathway:true,
+    notes:["No paused programmes at London or Birmingham.","Eligible for Pathway Newcastle (non-paused).","QAHE Enroly PCI required — score 6.5."]
+  },
+  "Iran": {
+    status:"high", label:"High risk",
+    color:"#92400e", bg:"#fffbeb", border:"#fcd34d", dot:"#f59e0b",
+    outUK:true, pausedOK:false, cap:null, deposit:null, pci:true, pciScore:"6.5", pathway:true,
+    notes:["No paused programmes at London or Birmingham.","Eligible for Pathway Newcastle (non-paused).","QAHE Enroly PCI required — score 6.5."]
+  },
+  "Laos": {
+    status:"high", label:"High risk",
+    color:"#92400e", bg:"#fffbeb", border:"#fcd34d", dot:"#f59e0b",
+    outUK:true, pausedOK:false, cap:null, deposit:null, pci:true, pciScore:"6.5", pathway:true,
+    notes:["No paused programmes at London or Birmingham.","Eligible for Pathway Newcastle (non-paused).","QAHE Enroly PCI required — score 6.5."]
+  },
+  "Libya": {
+    status:"high", label:"High risk",
+    color:"#92400e", bg:"#fffbeb", border:"#fcd34d", dot:"#f59e0b",
+    outUK:true, pausedOK:false, cap:null, deposit:null, pci:true, pciScore:"6.5", pathway:true,
+    notes:["No paused programmes at London or Birmingham.","Eligible for Pathway Newcastle (non-paused).","QAHE Enroly PCI required — score 6.5."]
+  },
+  "Madagascar": {
+    status:"high", label:"High risk",
+    color:"#92400e", bg:"#fffbeb", border:"#fcd34d", dot:"#f59e0b",
+    outUK:true, pausedOK:false, cap:null, deposit:null, pci:true, pciScore:"6.5", pathway:true,
+    notes:["No paused programmes at London or Birmingham.","Eligible for Pathway Newcastle (non-paused).","QAHE Enroly PCI required — score 6.5."]
+  },
+  "Namibia": {
+    status:"high", label:"High risk",
+    color:"#92400e", bg:"#fffbeb", border:"#fcd34d", dot:"#f59e0b",
+    outUK:true, pausedOK:false, cap:null, deposit:null, pci:true, pciScore:"6.5", pathway:true,
+    notes:["No paused programmes at London or Birmingham.","Eligible for Pathway Newcastle (non-paused).","QAHE Enroly PCI required — score 6.5."]
+  },
+  "Palestine": {
+    status:"high", label:"High risk",
+    color:"#92400e", bg:"#fffbeb", border:"#fcd34d", dot:"#f59e0b",
+    outUK:true, pausedOK:false, cap:null, deposit:null, pci:true, pciScore:"6.5", pathway:true,
+    notes:["No paused programmes at London or Birmingham.","Eligible for Pathway Newcastle (non-paused).","QAHE Enroly PCI required — score 6.5."]
+  },
+  "Rwanda": {
+    status:"high", label:"High risk",
+    color:"#92400e", bg:"#fffbeb", border:"#fcd34d", dot:"#f59e0b",
+    outUK:true, pausedOK:false, cap:null, deposit:null, pci:true, pciScore:"6.5", pathway:true,
+    notes:["No paused programmes at London or Birmingham.","Eligible for Pathway Newcastle (non-paused).","QAHE Enroly PCI required — score 6.5."]
+  },
+  "Senegal": {
+    status:"high", label:"High risk",
+    color:"#92400e", bg:"#fffbeb", border:"#fcd34d", dot:"#f59e0b",
+    outUK:true, pausedOK:false, cap:null, deposit:null, pci:true, pciScore:"6.5", pathway:true,
+    notes:["No paused programmes at London or Birmingham.","Eligible for Pathway Newcastle (non-paused).","QAHE Enroly PCI required — score 6.5."]
+  },
+  "Somalia": {
+    status:"high", label:"High risk",
+    color:"#92400e", bg:"#fffbeb", border:"#fcd34d", dot:"#f59e0b",
+    outUK:true, pausedOK:false, cap:null, deposit:null, pci:true, pciScore:"6.5", pathway:true,
+    notes:["No paused programmes at London or Birmingham.","Eligible for Pathway Newcastle (non-paused).","QAHE Enroly PCI required — score 6.5."]
+  },
+  "Togo": {
+    status:"high", label:"High risk",
+    color:"#92400e", bg:"#fffbeb", border:"#fcd34d", dot:"#f59e0b",
+    outUK:true, pausedOK:false, cap:null, deposit:null, pci:true, pciScore:"6.5", pathway:true,
+    notes:["No paused programmes at London or Birmingham.","Eligible for Pathway Newcastle (non-paused).","QAHE Enroly PCI required — score 6.5."]
+  },
+  "Côte d'Ivoire": {
+    status:"high", label:"High risk",
+    color:"#92400e", bg:"#fffbeb", border:"#fcd34d", dot:"#f59e0b",
+    outUK:true, pausedOK:false, cap:null, deposit:null, pci:true, pciScore:"6.5", pathway:true,
+    notes:["No paused programmes at London or Birmingham.","Eligible for Pathway Newcastle (non-paused).","QAHE Enroly PCI required — score 6.5."]
+  },
+  "Nepal": {
+    status:"capped", label:"Capped – paused programmes allowed",
+    color:"#14532d", bg:"#f0fdf4", border:"#86efac", dot:"#22c55e",
+    outUK:true, pausedOK:true, pausedUGOK:true, cap:"20 (all sites)",
+    deposit:null, pci:true, pciScore:"6.5 (London/Birm)", pathway:true,
+    notes:[
+      "Cap of 20 applicants across London, Birmingham and Pathway Newcastle.",
+      "CAN apply to paused programmes — cap covers all programmes.",
+      "QAHE Enroly PCI for London and Birmingham — score 6.5.",
+      "Enhanced scrutiny on all application documentation."
+    ]
+  },
+  "Vietnam": {
+    status:"capped", label:"Capped – paused programmes allowed",
+    color:"#14532d", bg:"#f0fdf4", border:"#86efac", dot:"#22c55e",
+    outUK:true, pausedOK:true, pausedUGOK:true, cap:"20 (all sites)",
+    deposit:null, pci:true, pciScore:"6.5 (London/Birm)", pathway:true,
+    notes:[
+      "Cap of 20 applicants across London, Birmingham and Pathway Newcastle.",
+      "CAN apply to paused programmes — cap covers all programmes.",
+      "QAHE Enroly PCI for London and Birmingham — score 6.5.",
+      "Enhanced scrutiny on all application documentation."
+    ]
+  },
+  "Algeria": {
+    status:"low", label:"Low risk",
+    color:"#1e3a8a", bg:"#eff6ff", border:"#93c5fd", dot:"#3b82f6",
+    outUK:true, pausedOK:true, cap:null, deposit:null,
+    pci:true, pciScore:"6.5 (all applicants incl. Pathway)", pathway:true,
+    notes:[
+      "No programme restrictions — paused programme list does not apply.",
+      "Algeria specifically requires QAHE Enroly PCI for ALL applicants including Pathway.",
+      "Enhanced scrutiny on application information and documentation."
+    ]
+  },
+  "China": {
+    status:"low", label:"Low risk",
+    color:"#1e3a8a", bg:"#eff6ff", border:"#93c5fd", dot:"#3b82f6",
+    outUK:true, pausedOK:true, cap:null, deposit:null,
+    pci:true, pciScore:"6.5 (London/Birm; Pathway TBC)", pathway:true,
+    notes:[
+      "No programme restrictions — paused programme list does not apply.",
+      "QAHE Enroly PCI for London and Birmingham — Pathway inclusion to be confirmed with QAHE.",
+      "Enhanced scrutiny on application information and documentation."
+    ]
+  },
+  "Zimbabwe": {
+    status:"low", label:"Low risk",
+    color:"#1e3a8a", bg:"#eff6ff", border:"#93c5fd", dot:"#3b82f6",
+    outUK:true, pausedOK:true, cap:null, deposit:null,
+    pci:false, pciScore:null, pathway:true,
+    notes:[
+      "No programme restrictions — paused programme list does not apply.",
+      "No PCI required.",
+      "Enhanced scrutiny on application information and documentation."
+    ]
+  }
+};
+
+const PROGRAMMES = [
+  {title:"International Year One – Business (9 month)", level:"Foundation / Level 4", loc:"Newcastle", paused:false, pausedUGOK:false, autumn:true, spring:true, summer:false, fee:17250},
+  {title:"International Year One – Business (12 month)", level:"Foundation / Level 4", loc:"Newcastle", paused:false, pausedUGOK:false, autumn:false, spring:false, summer:false, fee:21250},
+  {title:"IFP – Art, Design & Media (6 / 9 / 12 month)", level:"Foundation / Level 4", loc:"Newcastle", paused:false, pausedUGOK:false, autumn:true, spring:true, summer:true, fee:null},
+  {title:"IFP – Applied Science (6 / 9 / 12 month)", level:"Foundation / Level 4", loc:"Newcastle", paused:false, pausedUGOK:false, autumn:true, spring:true, summer:true, fee:null},
+  {title:"IFP – Business and Law (6 / 9 / 12 month)", level:"Foundation / Level 4", loc:"Newcastle", paused:false, pausedUGOK:false, autumn:true, spring:true, summer:true, fee:null},
+  {title:"IFP – Computing (6 / 9 / 12 month)", level:"Foundation / Level 4", loc:"Newcastle", paused:false, pausedUGOK:false, autumn:true, spring:true, summer:true, fee:null},
+  {title:"IFP – Engineering (6 / 9 / 12 month)", level:"Foundation / Level 4", loc:"Newcastle", paused:false, pausedUGOK:false, autumn:true, spring:true, summer:true, fee:null},
+  {title:"IFP – Humanities & Social Science (6 / 9 / 12 month)", level:"Foundation / Level 4", loc:"Newcastle", paused:false, pausedUGOK:false, autumn:true, spring:true, summer:true, fee:null},
+  {title:"International Medical Foundation Diploma", level:"Foundation / Level 4", loc:"Newcastle", paused:false, pausedUGOK:false, autumn:true, spring:true, summer:false, fee:22250},
+  {title:"Undergraduate degrees with IFP (Biomedical Science, Architecture, Fashion, Business, Computing, AI, Law, Psychology, Engineering, Health & Social Care, Criminology, Media, International Relations, etc.)", level:"Undergraduate", loc:"Newcastle", paused:false, pausedUGOK:false, autumn:true, spring:false, summer:false, fee:null},
+  {title:"Undergraduate degrees with IYO Business (Accounting & Finance, Business Management, Business & Marketing, Global Business Management, International Banking & Finance, Tourism & Events, etc.)", level:"Undergraduate", loc:"Newcastle", paused:false, pausedUGOK:false, autumn:true, spring:false, summer:false, fee:null},
+  {title:"International Year One (Business)", level:"Foundation / Level 4", loc:"London", paused:false, pausedUGOK:false, autumn:true, spring:true, summer:false, fee:17250},
+  {title:"BSc Accounting and Finance (Top Up) – Level 5 & 6", level:"Undergraduate top-up", loc:"London", paused:false, pausedUGOK:false, autumn:true, spring:false, summer:false, fee:21500},
+  {title:"BSc International Banking and Finance (Top Up) – Level 5 & 6", level:"Undergraduate top-up", loc:"London", paused:false, pausedUGOK:false, autumn:true, spring:false, summer:false, fee:21500},
+  {title:"BSc International Tourism, Hospitality & Events (Top Up) – Level 5 & 6", level:"Undergraduate top-up", loc:"London", paused:false, pausedUGOK:false, autumn:true, spring:false, summer:false, fee:21500},
+  {title:"Graduate Certificate in Business", level:"Pre-Masters", loc:"London", paused:false, pausedUGOK:false, autumn:true, spring:true, summer:true, fee:6750},
+  {title:"Graduate Certificate in Computing and Technology", level:"Pre-Masters", loc:"London", paused:false, pausedUGOK:false, autumn:true, spring:true, summer:true, fee:6750},
+  {title:"Pre Sessional English and Study Skills (6 week / 12 week)", level:"Pre-Masters", loc:"London", paused:false, pausedUGOK:false, autumn:true, spring:true, summer:true, fee:null},
+  {title:"MA Luxury Brand Management (+ AP variant)", level:"Postgraduate", loc:"London", paused:false, pausedUGOK:false, autumn:true, spring:false, summer:false, fee:21500},
+  {title:"MSc Artificial Intelligence Technology (+ AP and Pre-Masters variants)", level:"Postgraduate", loc:"London / Birmingham", paused:false, pausedUGOK:false, autumn:true, spring:true, summer:true, fee:21500},
+  {title:"MSc Big Data and Data Science Technology (+ AP and Pre-Masters variants)", level:"Postgraduate", loc:"London", paused:false, pausedUGOK:false, autumn:true, spring:true, summer:true, fee:21500},
+  {title:"MSc Business with Entrepreneurship (+ AP and Pre-Masters variants)", level:"Postgraduate", loc:"London", paused:false, pausedUGOK:false, autumn:true, spring:true, summer:true, fee:21500},
+  {title:"MSc Business with Financial Management (+ AP and Pre-Masters variants)", level:"Postgraduate", loc:"London", paused:false, pausedUGOK:false, autumn:true, spring:true, summer:true, fee:21500},
+  {title:"MSc Business with Hospitality & Tourism Management (+ AP and Pre-Masters variants)", level:"Postgraduate", loc:"London", paused:false, pausedUGOK:false, autumn:true, spring:true, summer:true, fee:21500},
+  {title:"MSc Business with Human Resource Management (+ AP and Pre-Masters variants)", level:"Postgraduate", loc:"London", paused:false, pausedUGOK:false, autumn:true, spring:true, summer:true, fee:21500},
+  {title:"MSc Business with Marketing Management (+ AP and Pre-Masters variants)", level:"Postgraduate", loc:"London", paused:false, pausedUGOK:false, autumn:true, spring:true, summer:true, fee:21500},
+  {title:"MSc Computing and Technology (+ AP and Pre-Masters variants)", level:"Postgraduate", loc:"London", paused:false, pausedUGOK:false, autumn:true, spring:true, summer:true, fee:21500},
+  {title:"MSc Cyber Security (+ AP variant)", level:"Postgraduate", loc:"London", paused:false, pausedUGOK:false, autumn:true, spring:true, summer:true, fee:21500},
+  {title:"MSc Cyber Security Technology (+ AP and Pre-Masters variants)", level:"Postgraduate", loc:"London", paused:false, pausedUGOK:false, autumn:true, spring:true, summer:true, fee:21500},
+  {title:"MSc Digital Marketing (+ AP and Pre-Masters variants)", level:"Postgraduate", loc:"London", paused:false, pausedUGOK:false, autumn:true, spring:true, summer:true, fee:21500},
+  {title:"MSc Global Logistics, Operations & Supply Chain Management (+ AP and Pre-Masters variants)", level:"Postgraduate", loc:"London", paused:false, pausedUGOK:false, autumn:true, spring:true, summer:true, fee:21500},
+  {title:"MSc Cyber Security / Cyber Security Technology / Global Logistics SCM (Online)", level:"Postgraduate", loc:"Online", paused:false, pausedUGOK:false, autumn:true, spring:true, summer:true, fee:11000},
+  {title:"MSc Cyber Security (Part Time) / Cyber Security Technology (Part Time) / Programme & Project Management (Part Time)", level:"Postgraduate", loc:"London", paused:false, pausedUGOK:false, autumn:true, spring:true, summer:false, fee:11250},
+  {title:"BSc Business Enterprise & Innovation Management (Top-Up) – Level 5 & 6", level:"Undergraduate top-up", loc:"London", paused:true, pausedUGOK:true, autumn:true, spring:true, summer:true, fee:21500},
+  {title:"BSc Computing with AI / Cyber Security / Data Science / IT Management / Technology (all levels)", level:"Undergraduate top-up", loc:"London", paused:true, pausedUGOK:true, autumn:true, spring:true, summer:false, fee:21500},
+  {title:"BSc Global Business Management Top-Up – all variants (Level 5 & 6)", level:"Undergraduate top-up", loc:"London", paused:true, pausedUGOK:true, autumn:true, spring:true, summer:false, fee:21500},
+  {title:"MSc Business with International Management (+ AP and Pre-Masters variants)", level:"Postgraduate", loc:"London / Birmingham", paused:true, pausedUGOK:false, autumn:true, spring:true, summer:true, fee:21500},
+  {title:"MSc International Project Management (+ AP and Pre-Masters variants)", level:"Postgraduate", loc:"London", paused:true, pausedUGOK:false, autumn:true, spring:true, summer:true, fee:21500},
+  {title:"MSc Business with Business Analytics (+ AP and Pre-Masters variants)", level:"Postgraduate", loc:"London", paused:true, pausedUGOK:false, autumn:true, spring:true, summer:true, fee:21500},
+];
+
+const LEVEL_ORDER = ["Foundation / Level 4","Undergraduate","Undergraduate top-up","Pre-Masters","Postgraduate"];
+
+const QUICK_PICKS = ["Nigeria","India","China","Bangladesh","Pakistan","Nepal","Vietnam","Ghana","Kenya","Sri Lanka","South Africa","Zimbabwe"];
+
+const statusDotColors = {
+  blocked:"#ef4444", paused:"#ef4444", high:"#f59e0b", capped:"#22c55e", low:"#3b82f6"
+};
+
+function getEligible(cd) {
+  return PROGRAMMES.filter(p => {
+    if (!p.paused) return true;
+    if (cd.pausedOK) return true;
+    if (p.pausedUGOK && cd.pausedUGOK) return true;
+    if (cd.pausedPathwayOK && p.loc.toLowerCase().includes("newcastle")) return true;
+    return false;
+  });
+}
+
+function termPills(p) {
+  let s = "";
+  if (p.autumn) s += '<span class="term-pill term-autumn">Autumn</span> ';
+  if (p.spring) s += '<span class="term-pill term-spring">Spring</span> ';
+  if (p.summer) s += '<span class="term-pill term-summer">Summer</span>';
+  return s;
+}
+
+let activeFilter = "All";
+
+function renderResults(name, cd) {
+  const eligible = getEligible(cd);
+  const blocked = !cd.outUK;
+
+  const metricsHTML = blocked ? "" : `
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-label">Eligible programmes</div>
+        <div class="metric-val">${eligible.length}</div>
+      </div>
+      ${cd.cap ? `<div class="metric"><div class="metric-label">CAS cap</div><div class="metric-val">${cd.cap}</div></div>` : ""}
+      ${cd.deposit ? `<div class="metric"><div class="metric-label">Deposit required</div><div class="metric-val bad">£${cd.deposit.toLocaleString()}</div></div>` : ""}
+      ${cd.pci ? `<div class="metric"><div class="metric-label">PCI score required</div><div class="metric-val">${cd.pciScore}</div></div>` : ""}
+      <div class="metric">
+        <div class="metric-label">Pathway Newcastle</div>
+        <div class="metric-val ${cd.pathway ? "good" : "bad"}">${cd.pathway ? "Eligible" : "Not eligible"}</div>
+      </div>
+    </div>`;
+
+  const notesHTML = cd.notes.map(n => `
+    <div class="note-item">
+      <div class="note-bullet" style="background:${cd.dot}"></div>
+      <span>${n}</span>
+    </div>`).join("");
+
+  let progsHTML = "";
+  if (!blocked) {
+    const locations = ["All", ...new Set(eligible.map(p => p.loc))];
+    const filterHTML = `
+      <div class="filter-bar">
+        <span class="filter-label">Filter by location:</span>
+        ${locations.map(l => `<button class="filter-btn ${l === activeFilter ? "active" : ""}" onclick="applyFilter('${l}', '${name}')">${l}</button>`).join("")}
+        <span class="prog-count" id="prog-count">${eligible.length} programmes</span>
+      </div>`;
+
+    const filtered = activeFilter === "All" ? eligible : eligible.filter(p => p.loc === activeFilter);
+    const grouped = {};
+    filtered.forEach(p => {
+      if (!grouped[p.level]) grouped[p.level] = [];
+      grouped[p.level].push(p);
+    });
+
+    const progRows = LEVEL_ORDER.filter(l => grouped[l]).map(level => `
+      <div class="level-group">
+        <div class="level-label">${level}</div>
+        ${grouped[level].map(p => `
+          <div class="prog-row">
+            <div class="prog-info">
+              <div class="prog-title">${p.title}</div>
+              <div class="prog-meta">
+                <span class="prog-loc">${p.loc}</span>
+                ${termPills(p)}
+                ${p.paused ? '<span class="special-pill">special eligibility</span>' : ""}
+              </div>
+            </div>
+            ${p.fee ? `<div class="prog-fee"><div class="prog-fee-val">£${p.fee.toLocaleString()}</div><div class="prog-fee-label">Int'l fee</div></div>` : ""}
+          </div>`).join("")}
+      </div>`).join("");
+
+    progsHTML = `
+      <div class="card">
+        <div class="card-title">Eligible programmes</div>
+        ${filterHTML}
+        ${filtered.length === 0
+          ? '<div class="no-results">No programmes match this filter.</div>'
+          : progRows}
+      </div>`;
+  }
+
+  document.getElementById("results-content").innerHTML = `
+    <div class="country-header">
+      <div class="country-name">${name}</div>
+      <span class="status-pill" style="background:${cd.bg};border-color:${cd.border};color:${cd.color}">
+        <span class="status-dot" style="background:${cd.dot}"></span>
+        ${cd.label}
+      </span>
+    </div>
+    ${metricsHTML}
+    <div class="card">
+      <div class="card-title">Recruitment recommendations</div>
+      ${notesHTML}
+    </div>
+    ${blocked
+      ? `<div class="blocked-box">
+          <div class="blocked-icon">&#128683;</div>
+          <div class="blocked-title">No out-of-country recruitment for September 2026</div>
+          <div class="blocked-sub">In-country applicants may be considered with no programme restrictions and no caps.</div>
+        </div>`
+      : progsHTML}`;
+}
+
+function applyFilter(loc, name) {
+  activeFilter = loc;
+  const cd = COUNTRIES[name];
+  if (cd) renderResults(name, cd);
+}
+
+function showCountry(name) {
+  const cd = COUNTRIES[name];
+  if (!cd) return;
+  activeFilter = "All";
+  document.getElementById("search-screen").style.display = "none";
+  document.getElementById("results-screen").style.display = "block";
+  renderResults(name, cd);
+  window.scrollTo(0, 0);
+}
+
+function showSearch() {
+  document.getElementById("search-screen").style.display = "block";
+  document.getElementById("results-screen").style.display = "none";
+  document.getElementById("search-input").value = "";
+  document.getElementById("suggestions").style.display = "none";
+  document.getElementById("search-input").focus();
+}
+
+// Quick picks
+const allNames = Object.keys(COUNTRIES).sort();
+const chipsEl = document.getElementById("quick-chips");
+QUICK_PICKS.forEach(name => {
+  const cd = COUNTRIES[name];
+  if (!cd) return;
+  const chip = document.createElement("button");
+  chip.className = "chip";
+  chip.textContent = name;
+  chip.onclick = () => showCountry(name);
+  chipsEl.appendChild(chip);
+});
+
+// Search
+const input = document.getElementById("search-input");
+const sugBox = document.getElementById("suggestions");
+
+input.addEventListener("input", () => {
+  const q = input.value.trim().toLowerCase();
+  if (!q) { sugBox.style.display = "none"; return; }
+  const matches = allNames.filter(n => n.toLowerCase().startsWith(q))
+    .concat(allNames.filter(n => !n.toLowerCase().startsWith(q) && n.toLowerCase().includes(q)))
+    .slice(0, 8);
+  if (!matches.length) { sugBox.style.display = "none"; return; }
+  sugBox.innerHTML = matches.map(m => {
+    const cd = COUNTRIES[m];
+    return `<div class="sug-item" onclick="showCountry('${m.replace("'","\\'")}')">
+      <span class="sug-dot" style="background:${cd.dot}"></span>
+      <span class="sug-name">${m}</span>
+      <span class="sug-status">${cd.label}</span>
+    </div>`;
+  }).join("");
+  sugBox.style.display = "block";
+});
+
+input.addEventListener("keydown", e => {
+  if (e.key === "Enter") {
+    const q = input.value.trim().toLowerCase();
+    const match = allNames.find(n => n.toLowerCase() === q);
+    if (match) showCountry(match);
+  }
+});
+
+document.addEventListener("click", e => {
+  if (!e.target.closest(".search-wrap")) sugBox.style.display = "none";
+});
+
+document.getElementById("back-btn").addEventListener("click", showSearch);
+</script>
+</body>
+</html>
